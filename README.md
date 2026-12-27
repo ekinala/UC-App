@@ -1,31 +1,39 @@
-This is a Kotlin Multiplatform project targeting Android, iOS.
+# UC App
 
-* [/iosApp](./iosApp/iosApp) contains an iOS application. Even if you’re sharing your UI with Compose Multiplatform,
-  you need this entry point for your iOS app. This is also where you should add SwiftUI code for your project.
+UC App is an offline unit and number-base converter built with Kotlin Multiplatform and Compose Multiplatform. Choose a category, select the source and target units, then enter a value to convert.
 
-* [/shared](./shared/src) is for code that will be shared across your Compose Multiplatform applications.
-  It contains several subfolders:
-  - [commonMain](./shared/src/commonMain/kotlin) is for code that’s common for all targets.
-  - Other folders are for Kotlin code that will be compiled for only the platform indicated in the folder name.
-    For example, if you want to use Apple’s CoreCrypto for the iOS part of your Kotlin app,
-    the [iosMain](./shared/src/iosMain/kotlin) folder would be the right place for such calls.
-    Similarly, if you want to edit the Desktop (JVM) specific part, the [jvmMain](./shared/src/jvmMain/kotlin)
-    folder is the appropriate location.
+**[Android downloads and release notes](../../releases)** · Android 7.0 (API 24) or newer
 
-### Running the apps
+## Supported conversions
 
-Use the run configurations provided by the run widget in your IDE's toolbar. You can also use these commands and options:
+| Category | Units | Example |
+| --- | --- | --- |
+| Length | mm, cm, m, km, in, ft, yd, mi | 1 mi → 1609.344 m |
+| Mass | mg, g, kg, t, oz, lb | 1.5 kg → 1500 g |
+| Temperature | °C, °F, K | 32 °F → 0 °C |
+| Speed | m/s, km/h, mph | 36 km/h → 10 m/s |
+| Area | cm², m², km², ha | 1 ha → 10,000 m² |
+| Volume | ml, l, m³ | 1 m³ → 1000 l |
+| Data size | B, kB, MB, GB, KiB, MiB, GiB | 1 KiB → 1024 B |
+| Number bases | Binary, octal, decimal, hexadecimal | `1010` (binary) → `A` (hexadecimal) |
 
-- Android app: `./gradlew :androidApp:assembleDebug`
-- iOS app: open the [/iosApp](./iosApp) directory in Xcode and run it from there.
+Measurements accept a dot or a comma as the decimal separator. Data sizes use decimal factors for kB, MB and GB, and binary factors for KiB, MiB and GiB. Number-base conversions support signed 64-bit integers. The app rejects invalid values, including temperatures below absolute zero.
 
-### Running tests
+## Code structure
 
-Use the run button in your IDE's editor gutter, or run tests using Gradle tasks:
+- [`shared/src/commonMain`](shared/src/commonMain/kotlin/com/ekinala/ucapp) contains the Compose screen in `App.kt` and the conversion logic in `UnitConverter.kt`.
+- [`shared/src/commonTest`](shared/src/commonTest/kotlin/com/ekinala/ucapp) contains tests for conversions, invalid values and integer overflow.
+- [`androidApp`](androidApp) is the Android entry point. [`iosApp`](iosApp) is the Xcode project for the iOS target.
 
-- Android tests: `./gradlew :shared:testAndroidHostTest`
-- iOS tests: `./gradlew :shared:iosSimulatorArm64Test`
+## Run and test
 
----
+Open the repository in Android Studio and let Gradle sync. Install the Android SDK requested by the project if Android Studio prompts you. Select the `androidApp` run configuration and an emulator or connected Android device.
 
-Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html)…
+From the project directory on Windows, build the debug APK or run the host tests:
+
+```powershell
+.\gradlew.bat :androidApp:assembleDebug
+.\gradlew.bat :shared:testAndroidHostTest
+```
+
+On macOS or Linux, use `./gradlew` with the same tasks. The host tests run without an emulator. Building and running the iOS app requires macOS and Xcode.
