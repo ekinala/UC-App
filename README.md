@@ -2,7 +2,7 @@
 
 UC App is an offline unit and number-base converter built with Kotlin Multiplatform and Compose Multiplatform. Choose a category, select the source and target units, then enter a value to convert.
 
-**[Android downloads and release notes](../../releases)** · Android 7.0 (API 24) or newer
+**[Download UC App v0.1.0 for Android](https://github.com/ekinala/UC-App/releases/download/v0.1.0/uc-app-v0.1.0.apk)** · Android 7.0 or newer · [Release notes](../../releases/tag/v0.1.0)
 
 ## Supported conversions
 
